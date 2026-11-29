@@ -20,8 +20,16 @@ public class LaunchApp1{
         Statement statement=connect.createStatement();
 
         // Execute querry
-
+        String sql="INSERT INTO studentInfo(id,sname,sage,scity) VALUES(2,'Ram Bhujel',48,'Kathmandu')";
+        int rowAffected=statement.executeUpdate(sql);
+        
         // Process the result
+        if (rowAffected==0) {
+            System.out.println("Unable to insert the data");
+        }
+        else {
+            System.out.println("Data Inserted Successfully!");
+        }
         
         // Close the resources
         statement.close();
