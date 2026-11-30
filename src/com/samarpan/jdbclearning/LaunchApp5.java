@@ -4,15 +4,18 @@ import java.sql.*;
 
 
 public class LaunchApp5 {
-    public static void main(String[] args) throws ClassNotFoundException, SQLException {
-        Class.forName("com.mysql.cj.jdbc.Driver");
+    public static void main(String[] args) {
+        Connection connect=null;
+        Statement statement=null;
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
 
         String url="jdbc:mysql://127.0.0.1:3306/jdbclearning";
         String user="root";
         String password="";
-        Connection connect=DriverManager.getConnection(url,user,password);
+        connect=DriverManager.getConnection(url,user,password);
 
-        Statement statement=connect.createStatement();
+        statement=connect.createStatement();
 
         String sql="INSERT  INTO studentInfo (id, sname, sage, scity) VALUES (2,'Ram',40,'Chitwan')";
         boolean status=statement.execute(sql);
@@ -34,9 +37,22 @@ public class LaunchApp5 {
                 System.out.println("Operation Successfull");
             }
         }
-        statement.close();
-        connect.close();
-        
+        }
+        catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        } 
+        catch (SQLException e) {
+            e.printStackTrace();
+        }
+        finally {  
+            try {
+                statement.close();
+                connect.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+            
+        }
 
     }
 }
